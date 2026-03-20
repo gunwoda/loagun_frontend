@@ -1,0 +1,12 @@
+version: '3.9'
+
+services:
+  app:
+    image: ${DOCKER_IMAGE:-loagun-frontend:latest}
+    container_name: loagun-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - API_BASE_URL=${API_BASE_URL:-http://localhost:8080}
+    restart: unless-stopped
